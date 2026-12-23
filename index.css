@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Design tokens: warm architectural light ---- */
+
+:root {
+  color-scheme: light;
+
+  --color-background: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #ebeae5;
+  --color-text: #242522;
+  --color-text-secondary: #777870;
+  --color-text-muted: #9a9b92;
+  --color-accent: #a68c65;
+  --color-accent-soft: #d7cbb8;
+  --color-border: #deded7;
+  --color-border-strong: #c9c9c0;
+
+  /* Accessible companions for small text and form controls.
+     --color-accent, -secondary and -muted are too light for small copy. */
+  --color-text-body: #5f605a;
+  --color-accent-ink: #75603f;
+  --color-border-field: #8a8b82;
+  --color-danger: #9b2c2c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Locking scroll for a dialog must not shift the page sideways. */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ---- Shared primitives ---- */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .section {
+    @apply relative scroll-mt-20 border-t border-line-strong py-20 sm:py-28 lg:py-36;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] uppercase tracking-widest2 text-accent-ink;
+  }
+
+  .meta {
+    @apply font-mono text-[10px] uppercase tracking-[0.2em] text-body;
+  }
+
+  .lede {
+    @apply text-[15px] leading-7 text-body sm:text-base sm:leading-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border px-7 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply btn border-ink bg-ink text-canvas hover:border-accent-ink hover:bg-accent-ink;
+  }
+  .btn-secondary {
+    @apply btn border-line-strong bg-transparent text-ink hover:border-ink hover:bg-surface;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-body transition-colors hover:text-ink;
+  }
+
+  .icon-button {
+    @apply flex h-11 w-11 flex-none items-center justify-center rounded-sm border border-line-strong bg-surface text-ink transition-colors hover:border-ink;
+  }
+
+  .tag {
+    @apply rounded-sm border border-line-strong px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-body;
+  }
+
+  .panel {
+    @apply rounded-sm border border-line bg-surface;
+  }
+
+  .field {
+    @apply mt-2 w-full rounded-sm border border-line-field bg-surface px-4 py-3 text-base text-ink transition-colors placeholder:text-soft focus:border-ink;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+}
+
+.nav-surface {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Faint drafting grid used behind the hero and identity plates. */
+.blueprint {
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Hero headline mask — GSAP animates the inner spans; CSS only clips.
+   No hidden state here, so content stays visible if JS fails. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line > span {
+  display: block;
+  padding-bottom: 0.04em;
+}
+
+/* ---- Scroll indicator ---- */
+
+@keyframes scroll-drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-drip {
+  animation: scroll-drip 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ---- Skills marquee ---- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-drip {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
